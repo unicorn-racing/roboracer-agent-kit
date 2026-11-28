@@ -82,3 +82,20 @@ cat /sys/module/iwlwifi/parameters/power_save   # N
 ping -c 200 -i 0.05 <car>            # from the laptop: max < 10 ms on an idle network
 ip route                             # only the WiFi (or the uplink) has "default"
 ```
+
+## 시험: 절전 켜기 vs 끄기
+
+[test/wifi_ab.sh](test/wifi_ab.sh) (sudo, 약 2분, WiFi는 끊기지 않는다): 공유기(또는 지정한 주소)로 ping을 보내며 절전을
+**끔 → 켬 → 끔** 순서로 바꾼다. 모드마다 드문 트래픽(0.2초 간격: 칩이 잠들 시간이 있다)과 촘촘한 트래픽(20 ms 간격)을 잰다.
+끝나면 원래 설정으로 되돌린다. 인터페이스 설정(`iw`/`iwconfig`)만 바꾸고, §2의 드라이버 옵션은 모듈을 다시 올려야 하므로
+그대로 둔다.
+
+```bash
+sudo ./test/wifi_ab.sh                 # 대상: WiFi의 기본 게이트웨이
+sudo ./test/wifi_ab.sh <laptop-ip> 60  # 차 <-> 노트북 링크, 모드마다 60초
+```
+
+UNICORN Racing이 NUC(Intel AX211)에서 노트북으로 잰 결과: 절전을 켜면 최대 ping 39 ms, NetworkManager 절전을 끄면
+8.8 ms, Intel 드라이버 절전까지 끄면 3 ms였다.
+
+<!-- WIFI_AB_RESULTS -->

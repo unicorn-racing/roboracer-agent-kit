@@ -1,0 +1,24 @@
+clean                    fastdds  reliable     /odom  arrived 100.0 %  p50    0.06 ms  p99    0.13 ms  max    0.49 ms
+clean                    fastdds  reliable     /scan  arrived 100.0 %  p50    0.08 ms  p99    0.15 ms  max    0.21 ms
+clean                    fastdds  best_effort  /odom  arrived 100.0 %  p50    0.05 ms  p99    0.14 ms  max    0.21 ms
+clean                    fastdds  best_effort  /scan  arrived 100.0 %  p50    0.07 ms  p99    0.14 ms  max    0.18 ms
+clean                    cyclone  reliable     /odom  arrived 100.0 %  p50    0.04 ms  p99    0.10 ms  max    0.14 ms
+clean                    cyclone  reliable     /scan  arrived 100.0 %  p50    0.07 ms  p99    0.14 ms  max    0.17 ms
+clean                    cyclone  best_effort  /odom  arrived 100.0 %  p50    0.05 ms  p99    0.11 ms  max    0.26 ms
+clean                    cyclone  best_effort  /scan  arrived 100.0 %  p50    0.06 ms  p99    0.11 ms  max    0.17 ms
+delay 2ms 1ms loss 1%    fastdds  reliable     /odom  arrived 100.0 %  p50    2.18 ms  p99  137.06 ms  max  197.77 ms
+delay 2ms 1ms loss 1%    fastdds  reliable     /scan  arrived  99.9 %  p50    2.98 ms  p99  241.90 ms  max  243.49 ms
+delay 2ms 1ms loss 1%    fastdds  best_effort  /odom  arrived  98.7 %  p50    2.03 ms  p99    3.04 ms  max    3.08 ms
+delay 2ms 1ms loss 1%    fastdds  best_effort  /scan  arrived  92.8 %  p50    2.88 ms  p99    3.08 ms  max    3.15 ms
+delay 2ms 1ms loss 1%    cyclone  reliable     /odom  arrived 100.0 %  p50    2.08 ms  p99   25.29 ms  max   28.21 ms
+delay 2ms 1ms loss 1%    cyclone  reliable     /scan  arrived  99.9 %  p50    2.90 ms  p99  136.35 ms  max  227.64 ms
+delay 2ms 1ms loss 1%    cyclone  best_effort  /odom  arrived  99.3 %  p50    2.11 ms  p99    3.03 ms  max    3.12 ms
+delay 2ms 1ms loss 1%    cyclone  best_effort  /scan  arrived  91.8 %  p50    2.87 ms  p99    3.07 ms  max    3.12 ms
+delay 2ms 1ms loss 5%    fastdds  reliable     /odom  arrived  99.9 %  p50    2.33 ms  p99  175.62 ms  max  196.80 ms
+delay 2ms 1ms loss 5%    fastdds  reliable     /scan  arrived  94.7 %  p50   67.63 ms  p99  253.05 ms  max  376.98 ms
+delay 2ms 1ms loss 5%    fastdds  best_effort  /odom  arrived  95.1 %  p50    2.04 ms  p99    3.06 ms  max    3.10 ms
+delay 2ms 1ms loss 5%    fastdds  best_effort  /scan  arrived  67.7 %  p50    2.88 ms  p99    3.09 ms  max    3.12 ms
+delay 2ms 1ms loss 5%    cyclone  reliable     /odom  arrived 100.0 %  p50    2.16 ms  p99  105.81 ms  max  146.09 ms
+delay 2ms 1ms loss 5%    cyclone  reliable     /scan  arrived  95.6 %  p50   45.88 ms  p99  232.74 ms  max  278.08 ms
+delay 2ms 1ms loss 5%    cyclone  best_effort  /odom  arrived  96.2 %  p50    2.01 ms  p99    3.05 ms  max    3.10 ms
+delay 2ms 1ms loss 5%    cyclone  best_effort  /scan  arrived  69.3 %  p50    2.88 ms  p99    3.10 ms  max    3.11 ms

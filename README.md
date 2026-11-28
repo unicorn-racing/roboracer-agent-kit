@@ -15,7 +15,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-6E8BFF">
   <img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420">
-  <img alt="12 skills" src="https://img.shields.io/badge/skills-12-FFD166">
+  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-FFD166">
   <img alt="English | 한국어" src="https://img.shields.io/badge/docs-English%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-9FB0D6">
 </p>
 
@@ -24,6 +24,7 @@
   <a href="#-how-to-use"><b>How to use</b></a> ·
   <a href="#-skills"><b>Skills</b></a> ·
   <a href="#-check-your-car"><b>Check your car</b></a> ·
+  <a href="#-measured-what-the-settings-change"><b>Measured</b></a> ·
   <a href="https://hmcl-unist.github.io/unicorn-racing/"><b>Blog</b></a>
 </p>
 
@@ -38,7 +39,7 @@ and adapts it to the car in front of it.
 <tr>
 <td width="33%" valign="top">
 
-**📚 12 skills**<br>
+**📚 13 skills**<br>
 From USB names and WiFi latency to DDS, QoS, the VESC and the first motion on a stand. One folder each, English and
 Korean.
 
@@ -121,6 +122,31 @@ What it prints, from one of our cars with the battery out:
 **FAIL** = something the car needs is broken or missing. **WARN** = a recommendation of this kit the car does not
 follow yet: fix it, or decide not to and write why in the log.
 
+## 📊 Measured: what the settings change
+
+Some settings make the car **work at all** (stable device names, power-on, the hotspot): `car-check.sh` checks those.
+Others change **how well it runs**. Those we measured, with and without:
+
+| Setting | Without | With | Skill |
+|---|---|---|---|
+| WiFi power save off (NetworkManager + Intel driver) | ping max **39 ms** | **3 ms** | [wifi-low-latency](skills/wifi-low-latency/SKILL.md) |
+| CycloneDDS + loopback config instead of Fast DDS (default), 60 processes | 4.3 cores · 2.9 GB · p99 **85 ms** | 2.1 cores · 1.4 GB · p99 **2.3 ms** | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
+| same, 100 processes | 9.3 cores · 6.1 GB · **31 % of links missing** | 5.1 cores · 2.8 GB · **all connected** | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
+| CycloneDDS config with `MaxAutoParticipantIndex 200` (60 processes) | **28 of 60 processes fail to start** | all start | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) |
+| 9 KB scan over a WiFi-like link, 1 % loss: reliable → best effort | p99 **136-242 ms** | p99 **3 ms**, but **7-8 %** of scans lost | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
+| CycloneDDS socket buffer `max="10MB"` instead of `min="10MB"` (rmem_max 4 MB) | **no node starts** | works | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) |
+
+<p align="center">
+  <img src="skills/dds-benchmark/results/2026-11-28-ryzen-8cores/dds-scaling.gif" alt="DDS scaling: CPU, memory, latency and connected links from 10 to 100 processes" width="100%">
+</p>
+
+Re-run them on your own car (Docker only, isolated network):
+
+```bash
+cd skills/dds-benchmark/bench && CPUS=0-7 ./run.sh && ./qos_link.sh
+sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi power save off vs on, ~2 min
+```
+
 ## 🧭 Skills
 
 | | Skill | What you get |
@@ -136,6 +162,7 @@ follow yet: fix it, or decide not to and write why in the log.
 | 5 | [docker-car-container](skills/docker-car-container/SKILL.md) | ROS in a container with serial ports, gamepad and hot-plug |
 | 6 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) | DDS on the car only, QoS that matches, buffers, domains at events |
 | 7 | [viewer-isolation](skills/viewer-isolation/SKILL.md) | dashboards and viewers that cannot slow or stop the car |
+| 📊 | [dds-benchmark](skills/dds-benchmark/SKILL.md) | **measured**: Fast DDS vs CycloneDDS from 10 to 100 processes, QoS over a lossy link |
 | **Drive** | | |
 | 8 | [gamepad-xbox](skills/gamepad-xbox/SKILL.md) | Xbox wireless pad, `joy_node`, deadman buttons |
 | 9 | [vesc-setup](skills/vesc-setup/SKILL.md) | firmware 6.05, read before write, FOC, servo, timeout, ERPM gain |

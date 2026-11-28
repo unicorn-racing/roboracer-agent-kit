@@ -25,6 +25,12 @@ other teams' ROS graphs cannot reach yours.
 - Never stream `PointCloud2` or full-rate images over WiFi; throttle (`ros2 run topic_tools throttle messages /scan 5 /scan_slow`).
 - Do not hard-code the WiFi interface name (`wlp9s0`) in a shared config: use the address or let CycloneDDS choose.
 
+**Which middleware.** Measured in [`dds-benchmark`](../dds-benchmark/SKILL.md) (10-100 processes): CycloneDDS with
+the loopback config used half the memory of Fast DDS (the Jazzy default) and stayed connected at 100 processes, where
+Fast DDS used 9 cores and 6 GB with a 385 ms p99. **CycloneDDS's default config allows only 32 ROS processes per
+computer** (`MaxAutoParticipantIndex 32`; the 33rd fails to create its node, `ros2` CLI and rviz count too): the
+loopback config raises it to 200. `export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` everywhere, including the laptop.
+
 ## 2. Kernel buffers for DDS
 
 Ubuntu's default socket buffer (~208 kB) is smaller than what CycloneDDS asks for; large messages drop.

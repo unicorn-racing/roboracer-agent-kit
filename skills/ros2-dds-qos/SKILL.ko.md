@@ -25,6 +25,12 @@ ROS graph가 우리 graph에 닿을 수 없다.
 - `PointCloud2`나 원래 주기의 이미지를 WiFi로 절대 보내지 않는다. 주기를 줄인다(`ros2 run topic_tools throttle messages /scan 5 /scan_slow`).
 - 함께 쓰는 config에 WiFi 인터페이스 이름(`wlp9s0`)을 박아 넣지 않는다. 주소를 쓰거나 CycloneDDS가 고르게 둔다.
 
+**어떤 middleware를 쓸까.** [`dds-benchmark`](../dds-benchmark/SKILL.ko.md)에서 10~100개 프로세스로 쟀다.
+loopback 설정의 CycloneDDS는 Fast DDS(Jazzy 기본값)의 절반 메모리를 썼고, 100개 프로세스에서도 모두 연결됐다. 같은 조건에서
+Fast DDS는 9코어와 6 GB를 쓰고 p99가 385 ms였다. **CycloneDDS 기본 설정은 한 컴퓨터에 ROS 프로세스를 32개까지만 허용한다**
+(`MaxAutoParticipantIndex 32`. 33번째는 노드를 만들지 못한다. `ros2` CLI와 rviz도 하나씩 차지한다). loopback 설정은 이것을
+200으로 늘린다. 노트북을 포함해 모든 곳에서 `export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`를 쓴다.
+
 ## 2. DDS용 커널 버퍼
 
 Ubuntu의 기본 socket buffer(~208 kB)는 CycloneDDS가 요청하는 것보다 작아서 큰 메시지가 떨어진다.

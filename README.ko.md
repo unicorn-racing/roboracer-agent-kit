@@ -15,7 +15,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-6E8BFF">
   <img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420">
-  <img alt="12 skills" src="https://img.shields.io/badge/skills-12-FFD166">
+  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-FFD166">
   <img alt="English | 한국어" src="https://img.shields.io/badge/docs-English%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-9FB0D6">
 </p>
 
@@ -24,6 +24,7 @@
   <a href="#-사용법"><b>사용법</b></a> ·
   <a href="#-스킬"><b>스킬</b></a> ·
   <a href="#-차-점검하기"><b>차 점검하기</b></a> ·
+  <a href="#-측정-설정이-바꾸는-것"><b>측정</b></a> ·
   <a href="https://hmcl-unist.github.io/unicorn-racing/"><b>블로그</b></a>
 </p>
 
@@ -38,7 +39,7 @@
 <tr>
 <td width="33%" valign="top">
 
-**📚 스킬 12개**<br>
+**📚 스킬 13개**<br>
 USB 장치 이름, WiFi 지연부터 DDS, QoS, VESC, 받침대 위 첫 구동까지. 주제마다 폴더 하나, 영어와 한국어.
 
 </td>
@@ -122,6 +123,31 @@ CHECK_TOPICS="/scan:10 /imu/data:100" CHECK_ROS_EXEC="docker exec car-stack bash
 **FAIL**은 차에 필요한 것이 고장 났거나 빠졌다는 뜻입니다. **WARN**은 이 킷의 권장 사항을 아직 따르지 않았다는
 뜻입니다. 고치거나, 따르지 않기로 했다면 그 이유를 로그에 적습니다.
 
+## 📊 측정: 설정이 바꾸는 것
+
+어떤 설정은 차가 **아예 동작하게** 만듭니다(고정 장치 이름, 배터리로 켜지기, 핫스팟). 이런 것은 `car-check.sh`가
+확인합니다. 다른 설정은 **얼마나 잘 도는지**를 바꿉니다. 이런 것은 했을 때와 안 했을 때를 직접 쟀습니다.
+
+| 설정 | 안 했을 때 | 했을 때 | 스킬 |
+|---|---|---|---|
+| WiFi 절전 끄기 (NetworkManager + Intel 드라이버) | 최대 ping **39 ms** | **3 ms** | [wifi-low-latency](skills/wifi-low-latency/SKILL.ko.md) |
+| Fast DDS(기본값) 대신 CycloneDDS + loopback 설정, 프로세스 60개 | 4.3코어 · 2.9 GB · p99 **85 ms** | 2.1코어 · 1.4 GB · p99 **2.3 ms** | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
+| 같은 비교, 프로세스 100개 | 9.3코어 · 6.1 GB · **연결 31% 누락** | 5.1코어 · 2.8 GB · **모두 연결** | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
+| CycloneDDS 설정에 `MaxAutoParticipantIndex 200` (프로세스 60개) | **60개 중 28개가 시작 못 함** | 모두 시작 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) |
+| WiFi 같은 링크(손실 1%)로 9 KB scan 보내기: reliable → best effort | p99 **136~242 ms** | p99 **3 ms**, 대신 scan **7~8%** 손실 | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
+| CycloneDDS 소켓 버퍼를 `min="10MB"` 대신 `max="10MB"`로 (rmem_max 4 MB) | **노드가 하나도 안 뜸** | 정상 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) |
+
+<p align="center">
+  <img src="skills/dds-benchmark/results/2026-11-28-ryzen-8cores/dds-scaling.gif" alt="DDS 확장성: 프로세스 10~100개에서 CPU, 메모리, 지연, 연결" width="100%">
+</p>
+
+여러분의 차에서 다시 재 보세요(Docker만 있으면 되고, 분리된 네트워크에서 돕니다).
+
+```bash
+cd skills/dds-benchmark/bench && CPUS=0-7 ./run.sh && ./qos_link.sh
+sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi 절전 끄기 vs 켜기, 약 2분
+```
+
 ## 🧭 스킬
 
 | | 스킬 | 얻는 것 |
@@ -137,6 +163,7 @@ CHECK_TOPICS="/scan:10 /imu/data:100" CHECK_ROS_EXEC="docker exec car-stack bash
 | 5 | [docker-car-container](skills/docker-car-container/SKILL.ko.md) | 시리얼 장치, 패드, 나중에 꽂는 장치까지 보이는 ROS 컨테이너 |
 | 6 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) | DDS는 차 안에만, 서로 맞는 QoS, 버퍼, 대회장에서의 domain |
 | 7 | [viewer-isolation](skills/viewer-isolation/SKILL.ko.md) | 차를 느리게 하거나 멈출 수 없는 대시보드와 뷰어 |
+| 📊 | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) | **측정 결과**: 10~100개 프로세스에서 Fast DDS와 CycloneDDS 비교, 손실 링크에서의 QoS |
 | **주행** | | |
 | 8 | [gamepad-xbox](skills/gamepad-xbox/SKILL.ko.md) | Xbox 무선 패드, `joy_node`, deadman 버튼 |
 | 9 | [vesc-setup](skills/vesc-setup/SKILL.ko.md) | 펌웨어 6.05, Read 후 Write, FOC, 서보, timeout, ERPM gain |

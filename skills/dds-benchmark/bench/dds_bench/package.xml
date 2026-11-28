@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dds_bench</name>
+  <version>0.1.0</version>
+  <description>One process = one node: publishes and subscribes byte topics, measures latency, loss, discovery, CPU, memory.</description>
+  <maintainer email="noreply@unicorn-racing.invalid">UNICORN Racing</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

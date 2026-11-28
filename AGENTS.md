@@ -45,6 +45,7 @@ either fixed or explained in the log.
 | 9 | `vesc-setup` | firmware, FOC, servo, timeout, ERPM gain |
 | 10 | `lidar-imu-setup` | lidar network, IMU axes, mounting TF, time stamps |
 | 11 | `bench-test-safety` | first motion on a stand, measured |
+| 12 | `dds-benchmark` | measure Fast DDS vs CycloneDDS and QoS on this computer before choosing |
 
 Skip what does not apply (no Docker, no gamepad, ...), but say so in the log.
 

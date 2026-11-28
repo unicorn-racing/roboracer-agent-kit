@@ -1,0 +1,24 @@
+{"link": "clean", "rmw": "fastdds", "qos": "reliable", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 57, "p99_us": 130, "max_us": 491}
+{"link": "clean", "rmw": "fastdds", "qos": "reliable", "topic": "/scan", "arrived_pct": 100.0, "p50_us": 80, "p99_us": 147, "max_us": 206}
+{"link": "clean", "rmw": "fastdds", "qos": "best_effort", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 51, "p99_us": 137, "max_us": 214}
+{"link": "clean", "rmw": "fastdds", "qos": "best_effort", "topic": "/scan", "arrived_pct": 100.0, "p50_us": 74, "p99_us": 143, "max_us": 178}
+{"link": "clean", "rmw": "cyclone", "qos": "reliable", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 44, "p99_us": 100, "max_us": 142}
+{"link": "clean", "rmw": "cyclone", "qos": "reliable", "topic": "/scan", "arrived_pct": 100.0, "p50_us": 68, "p99_us": 137, "max_us": 171}
+{"link": "clean", "rmw": "cyclone", "qos": "best_effort", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 51, "p99_us": 114, "max_us": 255}
+{"link": "clean", "rmw": "cyclone", "qos": "best_effort", "topic": "/scan", "arrived_pct": 100.0, "p50_us": 62, "p99_us": 110, "max_us": 171}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "fastdds", "qos": "reliable", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 2177, "p99_us": 137057, "max_us": 197766}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "fastdds", "qos": "reliable", "topic": "/scan", "arrived_pct": 99.9, "p50_us": 2981, "p99_us": 241895, "max_us": 243489}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "fastdds", "qos": "best_effort", "topic": "/odom", "arrived_pct": 98.7, "p50_us": 2027, "p99_us": 3040, "max_us": 3076}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "fastdds", "qos": "best_effort", "topic": "/scan", "arrived_pct": 92.8, "p50_us": 2879, "p99_us": 3075, "max_us": 3145}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "cyclone", "qos": "reliable", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 2082, "p99_us": 25288, "max_us": 28208}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "cyclone", "qos": "reliable", "topic": "/scan", "arrived_pct": 99.9, "p50_us": 2897, "p99_us": 136355, "max_us": 227642}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "cyclone", "qos": "best_effort", "topic": "/odom", "arrived_pct": 99.3, "p50_us": 2112, "p99_us": 3030, "max_us": 3121}
+{"link": "delay 2ms 1ms loss 1%", "rmw": "cyclone", "qos": "best_effort", "topic": "/scan", "arrived_pct": 91.8, "p50_us": 2872, "p99_us": 3066, "max_us": 3123}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "fastdds", "qos": "reliable", "topic": "/odom", "arrived_pct": 99.9, "p50_us": 2330, "p99_us": 175619, "max_us": 196802}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "fastdds", "qos": "reliable", "topic": "/scan", "arrived_pct": 94.7, "p50_us": 67632, "p99_us": 253053, "max_us": 376980}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "fastdds", "qos": "best_effort", "topic": "/odom", "arrived_pct": 95.1, "p50_us": 2037, "p99_us": 3059, "max_us": 3096}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "fastdds", "qos": "best_effort", "topic": "/scan", "arrived_pct": 67.7, "p50_us": 2884, "p99_us": 3090, "max_us": 3121}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "cyclone", "qos": "reliable", "topic": "/odom", "arrived_pct": 100.0, "p50_us": 2158, "p99_us": 105809, "max_us": 146089}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "cyclone", "qos": "reliable", "topic": "/scan", "arrived_pct": 95.6, "p50_us": 45877, "p99_us": 232743, "max_us": 278081}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "cyclone", "qos": "best_effort", "topic": "/odom", "arrived_pct": 96.2, "p50_us": 2007, "p99_us": 3052, "max_us": 3100}
+{"link": "delay 2ms 1ms loss 5%", "rmw": "cyclone", "qos": "best_effort", "topic": "/scan", "arrived_pct": 69.3, "p50_us": 2877, "p99_us": 3098, "max_us": 3114}

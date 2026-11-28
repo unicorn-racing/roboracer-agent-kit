@@ -1,0 +1,2 @@
+host: workstation · 32 CPUs · AMD Ryzen 9 7950X 16-Core Processor
+cpuset: 0-7 · duration 20s · repeats 2 · 2026-11-28

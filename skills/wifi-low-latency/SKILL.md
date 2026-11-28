@@ -82,3 +82,20 @@ cat /sys/module/iwlwifi/parameters/power_save   # N
 ping -c 200 -i 0.05 <car>            # from the laptop: max < 10 ms on an idle network
 ip route                             # only the WiFi (or the uplink) has "default"
 ```
+
+## Test: power save on vs off
+
+[test/wifi_ab.sh](test/wifi_ab.sh) (sudo, ~2 min, WiFi stays connected): pings the router (or an address you give)
+with power save **off → on → off**, each with sparse traffic (every 0.2 s: the chip has time to sleep) and dense
+traffic (every 20 ms), and restores the original setting. It switches only the interface setting (`iw`/`iwconfig`);
+the driver option of §2 needs a module reload and stays as it is.
+
+```bash
+sudo ./test/wifi_ab.sh                 # target: the WiFi's default gateway
+sudo ./test/wifi_ab.sh <laptop-ip> 60  # the car <-> laptop link, 60 s per mode
+```
+
+Measured by UNICORN Racing on a NUC (Intel AX211) from a laptop: ping max 39 ms with power save on, 8.8 ms with
+NetworkManager power save off, 3 ms with the Intel driver power save off too.
+
+<!-- WIFI_AB_RESULTS -->
