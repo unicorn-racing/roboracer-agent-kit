@@ -50,6 +50,8 @@ Ethernet), 게임패드와 그 수신기, ROS를 호스트에서 돌리는지 Do
 - [ ] 대회 주말 동안 절전, suspend, 자동 커널 업데이트가 없다.
 - [ ] 차의 ROS graph가 돌고, 원격 뷰어가 그것을 멈출 수 없다(`viewer-isolation`).
 - [ ] 거치대 위 모터 시험(`bench-test-safety`)을 통과했다. 명령이 끊겼을 때 어떻게 되는지도 포함한다.
+- [ ] `checks/car-check.sh`(이 차에 맞춘 `CHECK_DEVICES`, `CHECK_CONTAINER`, `CHECK_TOPICS`)에 FAIL이 없다.
+      WARN은 고쳤거나 그 이유가 로그에 있다.
 - [ ] `~/CAR_SETUP_LOG.md`에 모든 변경과 되돌리는 방법이 적혀 있다.
 
 ## 교훈

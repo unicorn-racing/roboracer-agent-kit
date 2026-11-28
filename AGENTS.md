@@ -8,6 +8,10 @@ version, WiFi chip, sensors, ROS distribution), so you adapt the examples to the
 
 ## How to work
 
+**Measure first and last:** run `checks/car-check.sh` (read-only, no sudo) before you change anything and again at
+the end. Show both outputs to the user and keep them in `~/CAR_SETUP_LOG.md`. Every FAIL must be fixed; every WARN is
+either fixed or explained in the log.
+
 1. **Look before you change.** Start with `skills/car-bringup-overview`: take the inventory it lists (OS, kernel,
    WiFi chip, USB devices, groups, what is already configured) and show it to the user before changing anything.
 2. **Ask for what only the team knows**: the car's name, the team's WiFi, which sensors are mounted, the lidar's

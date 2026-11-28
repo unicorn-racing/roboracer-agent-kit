@@ -50,6 +50,8 @@ Network changes can cut your own SSH session: tell the user before, and prefer d
 - [ ] No sleep, no suspend, no automatic kernel update during a race weekend.
 - [ ] The car's ROS graph runs, and the remote viewer cannot stop it (`viewer-isolation`).
 - [ ] The motor test on a stand passed (`bench-test-safety`), including what happens when commands stop.
+- [ ] `checks/car-check.sh` (with `CHECK_DEVICES`, `CHECK_CONTAINER`, `CHECK_TOPICS` for this car) shows no FAIL;
+      every WARN is fixed or explained in the log.
 - [ ] `~/CAR_SETUP_LOG.md` lists every change and how to undo it.
 
 ## Lessons
