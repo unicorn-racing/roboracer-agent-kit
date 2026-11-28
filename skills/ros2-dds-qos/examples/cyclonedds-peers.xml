@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Share ROS 2 between the car and ONE laptop over WiFi without multicast (example).
+     Same file on both machines; list both addresses (reserved in the router or the car's hotspot 10.42.0.1).
+     Also give each car its own ROS_DOMAIN_ID. Prefer keeping ROS on the car (cyclonedds-local.xml). -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+      <Peers>
+        <Peer address="10.42.0.1"/>      <!-- the car -->
+        <Peer address="10.42.0.2"/>      <!-- the laptop (check its address) -->
+      </Peers>
+    </Discovery>
+    <Internal>
+      <!-- max = ask for 10 MB, get what the kernel allows (raise net.core.rmem_max: 60-ros2-dds.conf).
+           min="10MB" instead makes every node FAIL to start when rmem_max is smaller. -->
+      <SocketReceiveBufferSize max="10MB"/>
+    </Internal>
+  </Domain>
+</CycloneDDS>

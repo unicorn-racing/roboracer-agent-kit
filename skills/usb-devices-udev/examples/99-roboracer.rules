@@ -1,0 +1,22 @@
+# /etc/udev/rules.d/99-roboracer.rules — stable names for the car's USB devices.
+# Fill in the serials from: udevadm info -a -n /dev/ttyACMx | grep -E 'ATTRS\{(serial|manufacturer)\}'
+# Apply: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# VESC (STM32 virtual COM port). The manufacturer line alone also matches other STM32 boards: add the serial.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{manufacturer}=="STMicroelectronics", SYMLINK+="VESC", MODE="0666"
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{serial}=="<VESC_SERIAL>", SYMLINK+="VESC", MODE="0666"
+
+# Lord / HBK MicroStrain IMU (same 0483:5740 ids on some models: the manufacturer string tells them apart)
+SUBSYSTEM=="tty", ATTRS{manufacturer}=="Lord Microstrain", SYMLINK+="IMU", MODE="0666"
+
+# ExpressLRS receiver on a CP210x adapter (pin the serial if you have more than one CP210x)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="ELRS", MODE="0666"
+# ... or on an FTDI FT232, with the lowest USB latency
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="ELRS_FT232", MODE="0666"
+ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"
+
+# blink(1) mk3 status LED (USB HID)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="27b8", ATTRS{idProduct}=="01ed", MODE="0666", GROUP="plugdev"
+
+# Keep these devices awake (no USB autosuspend): see os-reliability
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="5740", TEST=="power/control", ATTR{power/control}="on"

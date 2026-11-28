@@ -1,0 +1,11 @@
+#!/bin/sh
+# /etc/NetworkManager/dispatcher.d/99-wifi-tune (root, chmod 755): runs when an interface goes up.
+# Set WIFI_IF to your WiFi interface (ip -br link). Optional tweaks measured on our car.
+WIFI_IF=wlo1
+[ "$1" = "$WIFI_IF" ] && [ "$2" = "up" ] || exit 0
+# Faster TCP retransmit on the local WiFi subnet (telemetry over TCP recovers faster from a lost packet).
+ip -4 route show dev "$WIFI_IF" proto kernel | while read -r net rest; do
+  ip route replace $net dev "$WIFI_IF" $rest rto_min 50ms
+done
+# Bluetooth shares the antenna on Intel combo chips: keep it off on the car.
+rfkill block bluetooth
