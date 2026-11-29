@@ -92,6 +92,8 @@ grep -rqsE '^\s*SystemMaxUse' /etc/systemd/journald.conf /etc/systemd/journald.c
 pa=$(grep -rhsiE '^\s*PasswordAuthentication' /etc/ssh/sshd_config.d/ /etc/ssh/sshd_config | head -1 | awk '{print tolower($2)}')
 [ "$pa" = no ] && pass "SSH keys only" || warn "SSH password login allowed" "os-reliability"
 timedatectl 2>/dev/null | grep -q 'synchronized: yes' && pass "clock synchronized" || warn "clock not synchronized" "os-reliability"
+tc=$(cat /sys/devices/system/cpu/cpu*/thermal_throttle/package_throttle_count 2>/dev/null | sort -n | tail -1)
+if [ -n "$tc" ]; then [ "$tc" -gt 0 ] && warn "CPU package thermal throttling happened $tc times since boot" "os-reliability (heat; test/thermal_log.sh)" || pass "no thermal throttling since boot"; fi
 
 section "DDS kernel buffers (ros2-dds-qos)"
 rm=$(sysctl -n net.core.rmem_max 2>/dev/null)

@@ -1,0 +1,9 @@
+{"lang": "cpp", "hz": 100, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.002417, "dev_p99_ms": 0.215155, "dev_max_ms": 4.57287, "late_pct": 0, "case": "C++ alone"}
+{"lang": "cpp", "hz": 100, "ticks": 1402, "expected": 2000, "dev_p50_ms": 0.003775, "dev_p99_ms": 31.5988, "dev_max_ms": 31.6665, "late_pct": 14.2041, "case": "C++ + 30 ms work, single-threaded executor"}
+{"lang": "cpp", "hz": 100, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.004396, "dev_p99_ms": 1.006, "dev_max_ms": 3.01375, "late_pct": 0, "case": "C++ + 30 ms work, multi-threaded + callback groups"}
+{"lang": "python", "hz": 100.0, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.005482999999999905, "dev_p99_ms": 0.03530800000000056, "dev_max_ms": 0.536251, "late_pct": 0.0, "case": "Python alone"}
+{"lang": "python", "hz": 100.0, "ticks": 1602, "expected": 2000, "dev_p50_ms": 0.011362999999999346, "dev_p99_ms": 20.166858, "dev_max_ms": 20.251325, "late_pct": 12.429731417863835, "case": "Python + 30 ms work, single-threaded executor"}
+{"lang": "python", "hz": 100.0, "ticks": 1802, "expected": 2000, "dev_p50_ms": 0.025145000000000195, "dev_p99_ms": 15.563749000000001, "dev_max_ms": 18.079183, "late_pct": 13.99222654081066, "case": "Python + 30 ms work, multi-threaded + callback groups"}
+{"lang": "cpp", "hz": 100, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.001451, "dev_p99_ms": 2.88327, "dev_max_ms": 2.89405, "late_pct": 0, "case": "C++ alone, CPU fully loaded"}
+{"lang": "cpp", "hz": 100, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.004046, "dev_p99_ms": 0.013834, "dev_max_ms": 0.03129, "late_pct": 0, "case": "C++ alone, CPU fully loaded, SCHED_FIFO 80"}
+{"lang": "python", "hz": 100.0, "ticks": 2000, "expected": 2000, "dev_p50_ms": 0.007666000000000395, "dev_p99_ms": 2.320959, "dev_max_ms": 3.363709, "late_pct": 0.0, "case": "Python alone, CPU fully loaded"}

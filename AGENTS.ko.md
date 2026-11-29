@@ -47,6 +47,8 @@
 | 10 | `lidar-imu-setup` | 라이다 네트워크, IMU 축, 장착 TF, 시각 |
 | 11 | `bench-test-safety` | 거치대 위에서 첫 구동, 측정하면서 |
 | 12 | `dds-benchmark` | 고르기 전에 이 컴퓨터에서 Fast DDS와 CycloneDDS, QoS를 직접 잰다 |
+| 13 | `control-loop-timing` | 제어기가 제때 돌게 한다: executor, callback group, 실시간 우선순위 |
+| 14 | `latency-budget` | 센서에서 바퀴까지 stamp와 지연을 잰다 |
 
 해당하지 않는 것(Docker가 없다, 게임패드가 없다 등)은 건너뛴다. 다만 건너뛰었다고 기록에 적는다.
 

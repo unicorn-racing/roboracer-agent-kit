@@ -46,6 +46,8 @@ either fixed or explained in the log.
 | 10 | `lidar-imu-setup` | lidar network, IMU axes, mounting TF, time stamps |
 | 11 | `bench-test-safety` | first motion on a stand, measured |
 | 12 | `dds-benchmark` | measure Fast DDS vs CycloneDDS and QoS on this computer before choosing |
+| 13 | `control-loop-timing` | keep the controller on time: executors, callback groups, real-time priority |
+| 14 | `latency-budget` | measure stamps and delays from sensor to wheel |
 
 Skip what does not apply (no Docker, no gamepad, ...), but say so in the log.
 

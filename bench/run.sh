@@ -6,7 +6,7 @@
 # Needs only Docker. Output: out/<time>/results.jsonl and results.md (the table).
 set -euo pipefail
 cd "$(dirname "$0")"
-IMG=${IMG:-dds-bench:jazzy}; DUR=${DUR:-20}; REPEAT=${REPEAT:-1}
+IMG=${IMG:-roboracer-bench:jazzy}; DUR=${DUR:-20}; REPEAT=${REPEAT:-1}
 OUT=${OUT:-$PWD/out/$(date +%Y%m%d-%H%M%S)}
 CASES=${1:-small medium large xlarge bigmsg}; RMWS=${2:-fastdds cyclone cyclone-local}
 echo "[bench] building $IMG"; docker build -q -t "$IMG" . >/dev/null

@@ -15,7 +15,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-6E8BFF">
   <img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420">
-  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-FFD166">
+  <img alt="15 skills" src="https://img.shields.io/badge/skills-15-FFD166">
   <img alt="English | 한국어" src="https://img.shields.io/badge/docs-English%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-9FB0D6">
 </p>
 
@@ -39,7 +39,7 @@
 <tr>
 <td width="33%" valign="top">
 
-**📚 스킬 13개**<br>
+**📚 스킬 15개**<br>
 USB 장치 이름, WiFi 지연부터 DDS, QoS, VESC, 받침대 위 첫 구동까지. 주제마다 폴더 하나, 영어와 한국어.
 
 </td>
@@ -136,16 +136,22 @@ CHECK_TOPICS="/scan:10 /imu/data:100" CHECK_ROS_EXEC="docker exec car-stack bash
 | CycloneDDS 설정에 `MaxAutoParticipantIndex 200` (프로세스 60개) | **60개 중 28개가 시작 못 함** | 모두 시작 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) |
 | WiFi 같은 링크(손실 1%)로 9 KB scan 보내기: reliable → best effort | p99 **136~242 ms** | p99 **3 ms**, 대신 scan **7~8%** 손실 | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
 | CycloneDDS 소켓 버퍼를 `min="10MB"` 대신 `max="10MB"`로 (rmem_max 4 MB) | **노드가 하나도 안 뜸** | 정상 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) |
+| 제어기 노드 안의 30 ms 작업: single-threaded executor → callback group (C++) | 100 Hz 루프 p99 **31.6 ms**, **틱 30% 손실** | p99 **1.0 ms**, 손실 없음 (Python은 GIL 때문에 여전히 15.6 ms) | [control-loop-timing](skills/control-loop-timing/SKILL.ko.md) |
+| CPU가 바쁠 때: 보통 우선순위 → 제어 루프에 `SCHED_FIFO` | p99 **2.9 ms** | p99 **0.014 ms** | [control-loop-timing](skills/control-loop-timing/SKILL.ko.md) |
+| 우리 NUC에 전체 부하, 차체 덮개 없음 (발열) | 49 °C | **2분 만에 93 °C, 1분에 throttle 112번** | [os-reliability](skills/os-reliability/SKILL.ko.md) |
 
 <p align="center">
   <img src="skills/dds-benchmark/results/2026-11-28-ryzen-8cores/dds-scaling.gif" alt="DDS 확장성: 프로세스 10~100개에서 CPU, 메모리, 지연, 연결" width="100%">
+  <img src="skills/control-loop-timing/results/2026-11-29-ryzen-4cores/loop-timing.png" alt="100 Hz 제어 루프: 무엇이 막고 무엇이 고치는가" width="100%">
 </p>
 
 여러분의 차에서 다시 재 보세요(Docker만 있으면 되고, 분리된 네트워크에서 돕니다).
 
 ```bash
-cd skills/dds-benchmark/bench && CPUS=0-7 ./run.sh && ./qos_link.sh
+cd bench && CPUS=0-7 ./run.sh && ./qos_link.sh && ./loop_timing.sh
 sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi 절전 끄기 vs 켜기, 약 2분
+skills/os-reliability/test/thermal_log.sh 600         # 실제 주행 중 발열과 throttling
+python3 skills/latency-budget/test/stamp_check.py     # 달리는 차의 모든 stamp 토픽 나이
 ```
 
 ## 🧭 스킬
@@ -164,6 +170,8 @@ sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi 절전 끄기 vs �
 | 6 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) | DDS는 차 안에만, 서로 맞는 QoS, 버퍼, 대회장에서의 domain |
 | 7 | [viewer-isolation](skills/viewer-isolation/SKILL.ko.md) | 차를 느리게 하거나 멈출 수 없는 대시보드와 뷰어 |
 | 📊 | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) | **측정 결과**: 10~100개 프로세스에서 Fast DDS와 CycloneDDS 비교, 손실 링크에서의 QoS |
+| ⏱️ | [control-loop-timing](skills/control-loop-timing/SKILL.ko.md) | **측정 결과**: 100 Hz 제어기가 틱을 놓치는 원인과 해결 |
+| ⏱️ | [latency-budget](skills/latency-budget/SKILL.ko.md) | 센서 stamp → 바퀴: 잰 지연, stamp 점검 도구, 녹화의 비용 |
 | **주행** | | |
 | 8 | [gamepad-xbox](skills/gamepad-xbox/SKILL.ko.md) | Xbox 무선 패드, `joy_node`, deadman 버튼 |
 | 9 | [vesc-setup](skills/vesc-setup/SKILL.ko.md) | 펌웨어 6.05, Read 후 Write, FOC, 서보, timeout, ERPM gain |

@@ -15,7 +15,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-6E8BFF">
   <img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420">
-  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-FFD166">
+  <img alt="15 skills" src="https://img.shields.io/badge/skills-15-FFD166">
   <img alt="English | 한국어" src="https://img.shields.io/badge/docs-English%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-9FB0D6">
 </p>
 
@@ -39,7 +39,7 @@ and adapts it to the car in front of it.
 <tr>
 <td width="33%" valign="top">
 
-**📚 13 skills**<br>
+**📚 15 skills**<br>
 From USB names and WiFi latency to DDS, QoS, the VESC and the first motion on a stand. One folder each, English and
 Korean.
 
@@ -135,16 +135,22 @@ Others change **how well it runs**. Those we measured, with and without:
 | CycloneDDS config with `MaxAutoParticipantIndex 200` (60 processes) | **28 of 60 processes fail to start** | all start | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) |
 | 9 KB scan over a WiFi-like link, 1 % loss: reliable → best effort | p99 **136-242 ms** | p99 **3 ms**, but **7-8 %** of scans lost | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
 | CycloneDDS socket buffer `max="10MB"` instead of `min="10MB"` (rmem_max 4 MB) | **no node starts** | works | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) |
+| 30 ms of work in the controller's node: single-threaded executor → callback groups (C++) | 100 Hz loop p99 **31.6 ms**, **30 % ticks lost** | p99 **1.0 ms**, none lost (Python: still 15.6 ms, GIL) | [control-loop-timing](skills/control-loop-timing/SKILL.md) |
+| Busy CPU: normal priority → `SCHED_FIFO` for the control loop | p99 **2.9 ms** | p99 **0.014 ms** | [control-loop-timing](skills/control-loop-timing/SKILL.md) |
+| Our NUC under full load, no body shell (heat) | 49 °C | **93 °C in 2 min, 112 throttle events per minute** | [os-reliability](skills/os-reliability/SKILL.md) |
 
 <p align="center">
   <img src="skills/dds-benchmark/results/2026-11-28-ryzen-8cores/dds-scaling.gif" alt="DDS scaling: CPU, memory, latency and connected links from 10 to 100 processes" width="100%">
+  <img src="skills/control-loop-timing/results/2026-11-29-ryzen-4cores/loop-timing.png" alt="A 100 Hz control loop: what blocks it and what fixes it" width="100%">
 </p>
 
 Re-run them on your own car (Docker only, isolated network):
 
 ```bash
-cd skills/dds-benchmark/bench && CPUS=0-7 ./run.sh && ./qos_link.sh
+cd bench && CPUS=0-7 ./run.sh && ./qos_link.sh && ./loop_timing.sh
 sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi power save off vs on, ~2 min
+skills/os-reliability/test/thermal_log.sh 600         # heat and throttling during a real session
+python3 skills/latency-budget/test/stamp_check.py     # age of every stamped topic on the running car
 ```
 
 ## 🧭 Skills
@@ -163,6 +169,8 @@ sudo skills/wifi-low-latency/test/wifi_ab.sh          # WiFi power save off vs o
 | 6 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) | DDS on the car only, QoS that matches, buffers, domains at events |
 | 7 | [viewer-isolation](skills/viewer-isolation/SKILL.md) | dashboards and viewers that cannot slow or stop the car |
 | 📊 | [dds-benchmark](skills/dds-benchmark/SKILL.md) | **measured**: Fast DDS vs CycloneDDS from 10 to 100 processes, QoS over a lossy link |
+| ⏱️ | [control-loop-timing](skills/control-loop-timing/SKILL.md) | **measured**: what makes a 100 Hz controller miss ticks, and the fixes |
+| ⏱️ | [latency-budget](skills/latency-budget/SKILL.md) | sensor stamps → wheel: measured delays, a stamp checker, the cost of recording |
 | **Drive** | | |
 | 8 | [gamepad-xbox](skills/gamepad-xbox/SKILL.md) | Xbox wireless pad, `joy_node`, deadman buttons |
 | 9 | [vesc-setup](skills/vesc-setup/SKILL.md) | firmware 6.05, read before write, FOC, servo, timeout, ERPM gain |

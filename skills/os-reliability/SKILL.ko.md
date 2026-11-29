@@ -70,6 +70,22 @@ alias(`sshpass -p ...`)나 repo에 절대 넣지 않는다. 이 설정을 바꿀
 `/etc/gdm3/custom.conf`의 `WaylandEnable=false`는 일부 NUC에서 원격 GUI 도구에 도움이 된다. 화면 없이 쓰는 차는
 `multi-user.target`으로 부팅해(`sudo systemctl set-default multi-user.target`) 메모리와 CPU를 아낄 수 있다.
 
+## 발열 (우리 차에서 측정)
+
+차체 안의 NUC는 뜨거워지고, 뜨거운 CPU는 느려진다. 그러면 차가 가장 바쁠 때 제어기와 SLAM이 받는 CPU가 줄어든다. 우리 차
+(Core Ultra 7, 받침대 위, **차체 덮개 없음**)에서 모든 코어에 부하를 주었더니 **2분 만에 49 → 93 °C, 여전히 오르는 중**이었고,
+클럭은 3.3 → 3.1 GHz로 내려갔으며 **1분 동안 thermal throttle이 112번** 일어났다(부팅 후 누적 약 149 000번). 차체를 덮고
+10분 경기를 뛰면 더 나빠진다.
+
+```bash
+./test/thermal_log.sh 600          # 실제 주행 중, 차체를 덮은 채로: 클럭, 온도, throttle 횟수
+LOAD=1 ./test/thermal_log.sh 120   # 받침대에서 모든 코어에 부하를 주는 시험 (스스로 끝난다)
+```
+
+해결: 차체에 공기 길을 낸다(NUC 팬 가까이에 들어오고 나가는 구멍). BIOS 팬 설정을 performance로 한다. 차에서 쓸데없는 부하를
+줄인다(빌드와 녹화는 다른 곳에서). CPU `performance` 프로필은 더 뜨겁게 만든다. 냉각과 함께 쓰고 `thermal_log.sh`로 확인한다.
+`car-check.sh`는 부팅 후 throttling이 있었으면 경고한다.
+
 ## 점검 목록
 
 ```bash

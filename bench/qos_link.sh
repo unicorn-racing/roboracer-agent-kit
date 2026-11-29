@@ -7,13 +7,13 @@
 # Needs Docker (containers get NET_ADMIN for tc inside their own network namespace only). Run run.sh once first (image).
 set -euo pipefail
 cd "$(dirname "$0")"
-IMG=${IMG:-dds-bench:jazzy}; DUR=${DUR:-20}
+IMG=${IMG:-roboracer-bench:jazzy}; DUR=${DUR:-20}
 OUT=${OUT:-$PWD/out/qos-$(date +%Y%m%d-%H%M%S)}; mkdir -p "$OUT"
 IFS='|' read -r -a LINKS <<< "${LINKS:-clean|delay 2ms 1ms loss 1%|delay 2ms 1ms loss 5%}"
 RMWS=${RMWS:-fastdds cyclone}
 docker build -q -t "$IMG" . >/dev/null
 docker network inspect dds-bench >/dev/null 2>&1 || docker network create --internal dds-bench >/dev/null
-BIN=/ws/install/dds_bench/lib/dds_bench/dds_bench
+BIN=/ws/install/rr_bench/lib/rr_bench/dds_bench
 for link in "${LINKS[@]}"; do
   [ "$link" = clean ] && TC=true || TC="tc qdisc add dev eth0 root netem $link"
   for rmw in $RMWS; do

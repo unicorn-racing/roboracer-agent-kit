@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>dds_bench</name>
+  <name>rr_bench</name>
   <version>0.1.0</version>
-  <description>One process = one node: publishes and subscribes byte topics, measures latency, loss, discovery, CPU, memory.</description>
+  <description>RoboRacer agent kit benchmarks: dds_bench (one process = one node: byte topics, latency, loss, discovery, CPU, memory) and loop_bench (control loop timing).</description>
   <maintainer email="noreply@unicorn-racing.invalid">UNICORN Racing</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

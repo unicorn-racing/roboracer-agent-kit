@@ -70,6 +70,22 @@ stamps from two unsynchronized machines make TF and message filters fail.
 `WaylandEnable=false` in `/etc/gdm3/custom.conf` helps remote GUI tools on some NUCs. Headless cars can boot to
 `multi-user.target` (`sudo systemctl set-default multi-user.target`) to save memory and CPU.
 
+## Heat (measured on our car)
+
+A NUC inside a car body runs hot, and a hot CPU slows down: the controller and SLAM then get less CPU exactly when
+the car is working hardest. Our car (Core Ultra 7, on a stand, **no body shell**), all cores loaded:
+**49 → 93 °C in 2 minutes, still rising**; clock 3.3 → 3.1 GHz; **112 thermal-throttle events in one minute**
+(the counter showed ~149 000 since boot). In the shell and over a 10-minute race it will be worse.
+
+```bash
+./test/thermal_log.sh 600          # during a real session, in the body shell: clock, temperature, throttle events
+LOAD=1 ./test/thermal_log.sh 120   # bench test with every core loaded (ends by itself)
+```
+
+Fixes: an air path through the body (inlet and outlet near the NUC fan), the BIOS fan profile set to performance,
+no unnecessary load on the car (build and record elsewhere). The `performance` CPU profile makes it hotter: use it
+together with cooling, and check with `thermal_log.sh`. `car-check.sh` warns when throttling happened since boot.
+
 ## Check list
 
 ```bash

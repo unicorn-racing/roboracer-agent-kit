@@ -1,0 +1,28 @@
+zone /sys/class/thermal/thermal_zone6 governor powersave max_khz 4500000
+t=0s freq_avg=3291MHz pkg=49C
+t=5s freq_avg=3291MHz pkg=68C
+t=10s freq_avg=3155MHz pkg=72C
+t=15s freq_avg=3228MHz pkg=76C
+t=20s freq_avg=3271MHz pkg=78C
+t=25s freq_avg=3210MHz pkg=82C
+t=30s freq_avg=3179MHz pkg=82C
+t=35s freq_avg=2928MHz pkg=74C
+t=40s freq_avg=2982MHz pkg=76C
+t=45s freq_avg=3055MHz pkg=77C
+t=50s freq_avg=3091MHz pkg=79C
+t=55s freq_avg=3146MHz pkg=84C
+t=60s freq_avg=3155MHz pkg=85C
+t=65s freq_avg=3173MHz pkg=87C
+t=70s freq_avg=3179MHz pkg=89C
+t=75s freq_avg=3173MHz pkg=90C
+t=80s freq_avg=3173MHz pkg=90C
+t=85s freq_avg=3155MHz pkg=91C
+t=90s freq_avg=3146MHz pkg=92C
+t=95s freq_avg=3146MHz pkg=92C
+t=100s freq_avg=3164MHz pkg=93C
+t=105s freq_avg=3155MHz pkg=94C
+t=110s freq_avg=3155MHz pkg=94C
+t=115s freq_avg=3091MHz pkg=93C
+t=120s freq_avg=1047MHz pkg=72C
+t=125s freq_avg=1077MHz pkg=63C
+done

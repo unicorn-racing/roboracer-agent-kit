@@ -13,7 +13,7 @@ description: 차의 스택에 맞는 ROS 2 middleware(Jazzy 기본값인 Fast DD
 ## 돌리기
 
 ```bash
-cd skills/dds-benchmark/bench
+cd bench
 ./run.sh                                       # 5 cases x (fastdds, cyclone, cyclone-local), ~10 min, table at the end
 REPEAT=2 CPUS=0-7 ./run.sh "small medium large xlarge" "fastdds fastdds-local cyclone cyclone-local"
 ./qos_link.sh                                  # reliable vs best effort over clean / 1 % / 5 % loss links, ~6 min
@@ -26,12 +26,12 @@ python3 plot_results.py out/<run>/results.jsonl   # charts + GIF (needs matplotl
   노드마다 topic 2-5개를 50 Hz로 publish하고(256 B, reliable, depth 10), topic마다 다른 프로세스에 subscriber가
   2-3개 있다. `bigmsg`: 1 MB를 10 Hz로(point cloud) + 9 KB를 40 Hz로(2D scan), subscriber 3개.
 - 런마다 재는 것: 연결된 링크(subscriber가 데이터를 받음), 모두 연결될 때까지 걸린 시간, 지연 p50과 가장 나쁜
-  topic의 p99, 손실, CPU(모든 프로세스의 합), 메모리(peak RSS의 합). 노드는 `bench/dds_bench/src/dds_bench.cpp`,
+  topic의 p99, 손실, CPU(모든 프로세스의 합), 메모리(peak RSS의 합). 노드는 `bench/rr_bench/src/dds_bench.cpp`,
   graph는 `bench/orchestrate.py`다.
 
 ## 우리 결과 (Ryzen 9 7950X를 8코어로 제한, ROS 2 Jazzy, Fast DDS 2.14.7, CycloneDDS 0.10.5, 2번 돌린 중앙값)
 
-| 프로세스 | 항목 | Fast DDS (기본값) | Fast DDS + `LOCALHOST` | CycloneDDS 기본 | CycloneDDS + [loopback 설정](bench/cyclonedds-local.xml) |
+| 프로세스 | 항목 | Fast DDS (기본값) | Fast DDS + `LOCALHOST` | CycloneDDS 기본 | CycloneDDS + [loopback 설정](../../bench/cyclonedds-local.xml) |
 |---|---|---|---|---|---|
 | 10 | CPU / 메모리 | 0.13 cores / 0.28 GB | 0.12 / 0.28 | 0.14 / 0.15 | **0.09 / 0.16** |
 | 10 | 모두 연결까지 | 354 ms | 280 ms | 161 ms | **49 ms** |

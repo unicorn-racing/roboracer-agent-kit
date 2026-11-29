@@ -13,7 +13,7 @@ processes, plus what QoS does to a scan on a lossy link. Run it on your own comp
 ## Run it
 
 ```bash
-cd skills/dds-benchmark/bench
+cd bench
 ./run.sh                                       # 5 cases x (fastdds, cyclone, cyclone-local), ~10 min, table at the end
 REPEAT=2 CPUS=0-7 ./run.sh "small medium large xlarge" "fastdds fastdds-local cyclone cyclone-local"
 ./qos_link.sh                                  # reliable vs best effort over clean / 1 % / 5 % loss links, ~6 min
@@ -26,12 +26,12 @@ python3 plot_results.py out/<run>/results.jsonl   # charts + GIF (needs matplotl
   Each node publishes 2-5 topics at 50 Hz (256 B, reliable, depth 10), each topic has 2-3 subscribers in other
   processes. `bigmsg`: 1 MB at 10 Hz (a point cloud) + 9 KB at 40 Hz (a 2D scan), 3 subscribers.
 - Measured per run: links connected (subscriber got data), time until all were connected, latency p50 and the worst
-  topic's p99, loss, CPU (sum of all processes), memory (sum of peak RSS). `bench/dds_bench/src/dds_bench.cpp` is the
+  topic's p99, loss, CPU (sum of all processes), memory (sum of peak RSS). `bench/rr_bench/src/dds_bench.cpp` is the
   node, `bench/orchestrate.py` the graph.
 
 ## Our results (Ryzen 9 7950X limited to 8 cores, ROS 2 Jazzy, Fast DDS 2.14.7, CycloneDDS 0.10.5, median of 2 runs)
 
-| processes | metric | Fast DDS (default) | Fast DDS + `LOCALHOST` | CycloneDDS default | CycloneDDS + [loopback config](bench/cyclonedds-local.xml) |
+| processes | metric | Fast DDS (default) | Fast DDS + `LOCALHOST` | CycloneDDS default | CycloneDDS + [loopback config](../../bench/cyclonedds-local.xml) |
 |---|---|---|---|---|---|
 | 10 | CPU / memory | 0.13 cores / 0.28 GB | 0.12 / 0.28 | 0.14 / 0.15 | **0.09 / 0.16** |
 | 10 | all connected after | 354 ms | 280 ms | 161 ms | **49 ms** |
