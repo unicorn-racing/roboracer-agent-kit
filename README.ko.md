@@ -131,6 +131,7 @@ CHECK_TOPICS="/scan:10 /imu/data:100" CHECK_ROS_EXEC="docker exec car-stack bash
 | 설정 | 안 했을 때 | 했을 때 | 스킬 |
 |---|---|---|---|
 | WiFi 절전 끄기 (NetworkManager + Intel 드라이버) | 최대 ping **39 ms** | **3 ms** | [wifi-low-latency](skills/wifi-low-latency/SKILL.ko.md) |
+| WiFi 인터페이스 절전 켬 → 끔, 우리 차, 20 ms마다 ping | p99 **11.4 ms**, 최대 **53 ms** | p99 2.1~2.8 ms, 최대 2.6~9.2 ms | [wifi-low-latency](skills/wifi-low-latency/SKILL.ko.md) |
 | Fast DDS(기본값) 대신 CycloneDDS + loopback 설정, 프로세스 60개 | 4.3코어 · 2.9 GB · p99 **85 ms** | 2.1코어 · 1.4 GB · p99 **2.3 ms** | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
 | 같은 비교, 프로세스 100개 | 9.3코어 · 6.1 GB · **연결 31% 누락** | 5.1코어 · 2.8 GB · **모두 연결** | [dds-benchmark](skills/dds-benchmark/SKILL.ko.md) |
 | CycloneDDS 설정에 `MaxAutoParticipantIndex 200` (프로세스 60개) | **60개 중 28개가 시작 못 함** | 모두 시작 | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.ko.md) |

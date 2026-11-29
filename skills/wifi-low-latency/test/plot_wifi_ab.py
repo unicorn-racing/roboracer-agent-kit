@@ -30,7 +30,7 @@ pct = lambda v, q: sorted(v)[min(len(v) - 1, int(q * len(v)))]
 
 fig, axes = plt.subplots(1, len(segs), figsize=(14, 4.2), facecolor=BG, sharey=True)
 fig.subplots_adjust(left=0.05, right=0.99, top=0.80, bottom=0.14, wspace=0.08)
-fig.suptitle(f"WiFi power save, measured: ping to the router every {'0.2 s' if traffic == 'sparse' else '20 ms'}",
+fig.suptitle(f"WiFi power save, measured on our car: ping to the router every {'200 ms' if traffic == 'sparse' else '20 ms'}",
              color=TEXT, fontsize=13, fontweight="bold")
 
 

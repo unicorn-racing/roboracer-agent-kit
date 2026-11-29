@@ -130,6 +130,7 @@ Others change **how well it runs**. Those we measured, with and without:
 | Setting | Without | With | Skill |
 |---|---|---|---|
 | WiFi power save off (NetworkManager + Intel driver) | ping max **39 ms** | **3 ms** | [wifi-low-latency](skills/wifi-low-latency/SKILL.md) |
+| WiFi interface power save on → off, our car, ping every 20 ms | p99 **11.4 ms**, max **53 ms** | p99 2.1-2.8 ms, max 2.6-9.2 ms | [wifi-low-latency](skills/wifi-low-latency/SKILL.md) |
 | CycloneDDS + loopback config instead of Fast DDS (default), 60 processes | 4.3 cores · 2.9 GB · p99 **85 ms** | 2.1 cores · 1.4 GB · p99 **2.3 ms** | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
 | same, 100 processes | 9.3 cores · 6.1 GB · **31 % of links missing** | 5.1 cores · 2.8 GB · **all connected** | [dds-benchmark](skills/dds-benchmark/SKILL.md) |
 | CycloneDDS config with `MaxAutoParticipantIndex 200` (60 processes) | **28 of 60 processes fail to start** | all start | [ros2-dds-qos](skills/ros2-dds-qos/SKILL.md) |

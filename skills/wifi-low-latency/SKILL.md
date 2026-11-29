@@ -98,4 +98,19 @@ sudo ./test/wifi_ab.sh <laptop-ip> 60  # the car <-> laptop link, 60 s per mode
 Measured by UNICORN Racing on a NUC (Intel AX211) from a laptop: ping max 39 ms with power save on, 8.8 ms with
 NetworkManager power save off, 3 ms with the Intel driver power save off too.
 
-<!-- WIFI_AB_RESULTS -->
+### Measured on our car (unicorn3, Intel AX211, 2026-11-29, one run)
+
+The Intel driver option (§2) stayed off; the test switched only the interface power save. Ping to the router:
+
+| power save | every 20 ms: p50 / p99 / max | every 200 ms: p50 / p99 / max |
+|---|---|---|
+| off | 1.13 / 2.76 / 9.2 ms | 1.13 / 2.17 / 2.8 ms |
+| **on** | 1.15 / **11.4 / 53.4 ms** | 1.20 / 2.39 / 2.4 ms |
+| off again | 1.13 / 2.13 / 2.6 ms | 1.11 / 1.82 / 3.1 ms |
+
+![WiFi power save on vs off](results/2026-11-29-unicorn3/wifi-ab.gif)
+
+The median does not move; the **tail** does: with power save on, a burst of 20-53 ms round trips appeared under
+steady traffic, the kind of stall that delays a telemetry frame or a remote command. No packet was lost. With the
+driver option on as well (the Ubuntu default), the team measured ping max 39 ms (see above). Raw data:
+[results/2026-11-29-unicorn3/](results/2026-11-29-unicorn3/).
